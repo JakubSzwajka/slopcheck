@@ -21,7 +21,7 @@
     "pack:smoke": "node scripts/pack-smoke.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "pins": "house-rules-pins package.json",
+    "pins": "node scripts/rules/pins.mjs package.json",
     "format": "biome format --write .",
     "check": "tsc --noEmit && biome check . && eslint . && npm run pins && node scripts/check-file-size.mjs"
   },
@@ -50,8 +50,8 @@
   "devDependencies": {
     "@biomejs/biome": "2.5.15",
     "@eslint/markdown": "8.0.3",
-    "@jakubszwajka/house-rules": "git+https://github.com/JakubSzwajka/house-rules.git#ea83c2654485eb0088a57c48e93602d6debfe897",
     "@types/node": "24.19.0",
+    "@typescript-eslint/parser": "8.71.0",
     "eslint": "10.11.0",
     "typescript": "5.9.3"
   }

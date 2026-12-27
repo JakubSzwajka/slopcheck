@@ -1,21 +1,5 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.5.15/schema.json",
-  "extends": ["@jakubszwajka/house-rules/biome"],
-  "linter": {
-    "rules": {
-      "nursery": {
-        "noFloatingPromises": "error"
-      }
-    }
-  },
-  "assist": {
-    "enabled": true,
-    "actions": {
-      "source": {
-        "organizeImports": "on"
-      }
-    }
-  },
   "files": {
     "includes": [
       "**",
@@ -25,5 +9,47 @@
       "!!coverage",
       "!!dist"
     ]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100
+  },
+  "assist": {
+    "enabled": true,
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "none",
+      "performance": {
+        "noReExportAll": "error"
+      },
+      "style": {
+        "noExcessiveLinesPerFile": {
+          "level": "warn",
+          "options": {
+            "maxLines": 300,
+            "skipBlankLines": false
+          }
+        },
+        "noNonNullAssertion": "error",
+        "useFilenamingConvention": {
+          "level": "error",
+          "options": {
+            "filenameCases": ["kebab-case", "export"]
+          }
+        }
+      },
+      "nursery": {
+        "noFloatingPromises": "error"
+      }
+    }
   }
 }

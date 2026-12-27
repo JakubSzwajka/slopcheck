@@ -280,10 +280,10 @@ you run the bin locally.
 
 CI runs the same six steps on every push to `main` and on every pull request, whatever its base branch (`.github/workflows/check.yml`, Node from `.nvmrc`).
 
-Lint and config rules come from [`@jakubszwajka/house-rules`](https://github.com/JakubSzwajka/house-rules), pinned to one commit:
+The lint and config rules live in this repo. The rule scripts are in `scripts/rules`:
 
 - `npm run lint` runs ESLint. `comment-discipline` keeps only one-line whys inside function bodies. `no-broken-relative-links` checks relative links in Markdown against git-tracked files.
-- `biome.json` extends the house Biome preset for lint rules and formatting. `tsconfig.json` extends its strict preset.
+- `biome.json` holds the Biome lint rules and formatting. `tsconfig.json` holds the strict compiler flags.
 - `npm run pins` fails if any dependency in `package.json` is not an exact version or a full commit SHA. Bump versions on purpose, then pin the exact version.
 - `npm run coverage` excludes `test/**` and `node_modules`, and fails if line, branch or function coverage drops below the thresholds in `package.json`. Raise them when coverage goes up.
 
